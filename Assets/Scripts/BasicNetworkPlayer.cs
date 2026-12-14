@@ -18,5 +18,7 @@ public class BasicNetworkPlayer : NetworkBehaviour
     private void OnLevelWasLoaded(int level)
     {
         transform.position = PlayerPositioner.Instance.GetPosition(NetworkObject.OwnerClientId);
+        //añadirlo a la lista de jugadores disponibles
+        FindFirstObjectByType<GameManager>().AddPlayer(this);
     }
 }
